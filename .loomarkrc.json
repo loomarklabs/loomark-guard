@@ -1,0 +1,11 @@
+{
+  "failOn": "high",
+  "categories": [
+    "credential",
+    "mcp-config",
+    "unicode-injection",
+    "prompt-policy",
+    "entropy"
+  ],
+  "disabledRules": []
+}

@@ -1,0 +1,33 @@
+{
+  "name": "loomark-guard",
+  "version": "0.5.0",
+  "description": "Zero-dependency static scanner for leaked credentials, MCP server manifests, and invisible Unicode prompt injections.",
+  "type": "module",
+  "bin": {
+    "loomark-guard": "./loomark-guard.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "author": "Loomark Labs LLC <contact@loomarklabs.com>",
+  "homepage": "https://loomarklabs.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/loomarklabs/loomark-guard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/loomarklabs/loomark-guard/issues"
+  },
+  "keywords": [
+    "security",
+    "secret-scanning",
+    "mcp",
+    "ai-security",
+    "sarif",
+    "devsecops"
+  ]
+}
