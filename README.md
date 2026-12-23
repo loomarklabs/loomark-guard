@@ -3,6 +3,7 @@
 Fast, zero-dependency static scanner for repositories shipping AI agents, MCP tool servers, and cloud credentials. Built and maintained by [Loomark Labs LLC](https://loomarklabs.com).
 
 - **Live workbench**: https://loomarklabs.com/scanner
+- **npm package**: https://www.npmjs.com/package/loomark-guard
 - **Stateless edge API**: `POST https://loomarklabs.com/api/v1/scan`
 - **Security research notes**: https://loomarklabs.com/research
 
@@ -21,15 +22,18 @@ Fast, zero-dependency static scanner for repositories shipping AI agents, MCP to
 Requires Node.js 18+.
 
 ```bash
-# Run directly from the standalone CLI
-curl -fsSL https://loomarklabs.com/cli/loomark-guard.mjs -o loomark-guard.mjs
-node loomark-guard.mjs scan . --fail-on high
+# Run directly with npx (no install required)
+npx loomark-guard scan . --fail-on high
+
+# Or install globally
+npm install -g loomark-guard
+loomark-guard scan .
 
 # Output SARIF 2.1.0 for GitHub Code Scanning
-node loomark-guard.mjs scan . --format sarif > guard.sarif
+npx loomark-guard scan . --format sarif > guard.sarif
 
 # Output JSON with 0-100 health score
-node loomark-guard.mjs scan . --format json
+npx loomark-guard scan . --format json
 ```
 
 ## Policy Configuration (`.loomarkrc.json`)
@@ -59,9 +63,7 @@ jobs:
         with:
           node-version: 22
       - name: Scan credentials, MCP configs, and Unicode payloads
-        run: |
-          curl -fsSL https://loomarklabs.com/cli/loomark-guard.mjs -o loomark-guard.mjs
-          node loomark-guard.mjs scan . --fail-on high --format sarif > guard.sarif
+        run: npx -y loomark-guard scan . --fail-on high --format sarif > guard.sarif
 ```
 
 ## Development & Tests
